@@ -1,0 +1,468 @@
+/* ── 响应式：移动端优先，桌面自适应 ── */
+
+/* 桌面：三栏常驻，抽屉关闭按钮隐藏 */
+@media (min-width: 1101px) {
+  .panel .icon-btn[data-panel-close] {
+    display: none;
+  }
+
+  .drawer-veil {
+    display: none;
+  }
+
+  .stage {
+    padding-bottom: 0;
+  }
+
+  .narrative {
+    max-height: 300px;
+  }
+
+  /* 桌面端手动收起侧栏 */
+  .screen--main.hide-left .panel--left,
+  .screen--main.hide-right .panel--right {
+    display: none;
+  }
+
+  .screen--main.hide-left .main__body {
+    grid-template-columns: minmax(0, 1fr) var(--panel-w-right);
+  }
+
+  .screen--main.hide-right .main__body {
+    grid-template-columns: var(--panel-w-left) minmax(0, 1fr);
+  }
+
+  .screen--main.hide-left.hide-right .main__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 窄屏与平板：侧面板转为抽屉 */
+@media (max-width: 1100px) {
+  .main__scrim {
+    z-index: 0;
+  }
+
+  .main__body {
+    grid-template-columns: minmax(0, 1fr);
+    z-index: auto;
+    padding: 0 clamp(10px, 3vw, 20px) 0;
+  }
+
+  .panel {
+    position: fixed;
+    top: calc(var(--topbar-h) + var(--safe-t) + 8px);
+    bottom: calc(10px + var(--safe-b));
+    left: 10px;
+    width: min(86vw, 336px);
+    z-index: var(--z-panel);
+    height: auto;
+    background: var(--surface-solid);
+    border-color: var(--line);
+    box-shadow: var(--shadow-3);
+    transform: translateX(calc(-100% - 24px));
+    visibility: hidden;
+    transition: transform .38s var(--ease), visibility 0s linear .38s;
+    padding-bottom: 20px;
+  }
+
+  .panel--right {
+    left: auto;
+    right: 10px;
+    transform: translateX(calc(100% + 24px));
+  }
+
+  .panel.is-open {
+    transform: none;
+    visibility: visible;
+    transition: transform .38s var(--ease), visibility 0s;
+  }
+
+  .stage {
+    padding-top: clamp(6px, 1.2vh, 14px);
+    max-width: none;
+  }
+
+  .narrative {
+    max-height: 34vh;
+  }
+
+  .topbar__name {
+    max-width: 5.4em;
+  }
+}
+
+/* 手机 */
+@media (max-width: 720px) {
+  :root {
+    --topbar-h: 54px;
+  }
+
+  .topbar {
+    gap: 2px;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .topbar__date {
+    padding: 0 8px;
+    height: 30px;
+    gap: 5px;
+  }
+
+  .topbar__day {
+    font-size: 12px;
+  }
+
+  .topbar__time {
+    display: inline;
+  }
+
+  .topbar__dot {
+    display: inline-block;
+  }
+
+  .topbar__wallet {
+    display: none;
+  }
+
+  .topbar__who {
+    padding-right: 4px;
+  }
+
+  .topbar__avatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .topbar__name {
+    font-size: 13px;
+  }
+
+  .topbar__bell {
+    width: 34px;
+    height: 34px;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .scene-head__name {
+    font-size: clamp(24px, 7.4vw, 32px);
+  }
+
+  .scene-head__meta {
+    font-size: 9.5px;
+  }
+
+  .stage__spacer {
+    min-height: 8px;
+  }
+
+  .narrative {
+    padding: 14px 16px 16px;
+    min-height: 96px;
+    max-height: 32vh;
+    border-radius: 14px;
+  }
+
+  .narrative__text {
+    font-size: 13.8px;
+    line-height: 1.95;
+  }
+
+  .action-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 9px;
+    padding-bottom: calc(8px + var(--safe-b));
+  }
+
+  .action {
+    height: 46px;
+    padding: 0 10px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+
+  .action__icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .action__label b {
+    font-size: 12.5px;
+    letter-spacing: .08em;
+  }
+
+  .action__label i {
+    font-size: 8px;
+  }
+
+  .modal-root {
+    padding: 10px;
+  }
+
+  .modal,
+  .modal--wide {
+    width: 100%;
+    max-height: 92dvh;
+  }
+
+  .modal--full {
+    width: 100%;
+    max-height: 94dvh;
+  }
+
+  .modal__head {
+    padding: 18px 16px 10px;
+  }
+
+  .modal__title {
+    font-size: 19px;
+    letter-spacing: .1em;
+  }
+
+  .modal__body {
+    padding: 2px 16px 16px;
+  }
+
+  .modal__foot {
+    padding: 12px 16px calc(14px + var(--safe-b));
+    flex-wrap: wrap;
+  }
+
+  .modal__foot .btn {
+    flex: none;
+  }
+
+  .modal__foot-note {
+    width: 100%;
+    flex-basis: 100%;
+    margin-bottom: 4px;
+  }
+
+  .letter {
+    padding: 24px 20px 26px;
+  }
+
+  .letter__title {
+    font-size: clamp(24px, 8vw, 30px);
+    letter-spacing: .16em;
+  }
+
+  .letter__body {
+    font-size: 14px;
+    line-height: 2.05;
+    gap: 9px;
+  }
+
+  .letter__line {
+    text-indent: 1.2em;
+  }
+
+  .letter__blank {
+    min-width: 5.2em;
+  }
+
+  .letter__hint {
+    margin-top: 16px;
+    font-size: 10px;
+  }
+
+  .vn__bottom {
+    padding: 0 10px calc(10px + var(--safe-b));
+    gap: 10px;
+  }
+
+  .vn__dialog {
+    border-radius: 14px;
+  }
+
+  .vn__speaker {
+    left: 12px;
+    height: 26px;
+    font-size: 11.5px;
+    padding: 0 12px;
+    top: -13px;
+  }
+
+  .vn__text {
+    font-size: 14px;
+    line-height: 1.9;
+    min-height: 3.9em;
+  }
+
+  .vn__place {
+    top: calc(12px + var(--safe-t));
+    left: 14px;
+  }
+
+  .vn__toolbar {
+    top: calc(10px + var(--safe-t));
+    right: 10px;
+  }
+
+  .vn-choice {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+
+  .vn-choice__no {
+    font-size: 12px;
+  }
+
+  .location__grid {
+    gap: 8px;
+  }
+
+  .dept-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 很窄的手机 */
+@media (max-width: 380px) {
+  .topbar__date {
+    padding: 0 6px;
+  }
+
+  .topbar__day {
+    font-size: 11px;
+  }
+
+  .topbar__name {
+    max-width: 4.2em;
+  }
+
+  .topbar__who {
+    gap: 5px;
+  }
+
+  .narrative__text {
+    font-size: 13px;
+  }
+
+  .action__label i {
+    display: none;
+  }
+
+  .action__label b {
+    font-size: 12px;
+  }
+
+  .action {
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  .action__icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .letter__sign p {
+    font-size: 12px;
+  }
+
+  .sheet__avatar {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* 横屏手机 / 矮屏 */
+@media (max-height: 560px) and (orientation: landscape) {
+  .scene-head__meta {
+    display: none;
+  }
+
+  .scene-head__name {
+    font-size: 24px;
+  }
+
+  .narrative {
+    min-height: 78px;
+    max-height: 26vh;
+    padding: 12px 14px 14px;
+  }
+
+  .narrative__text {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .action-bar {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    margin-top: 7px;
+  }
+
+  .action {
+    height: 42px;
+  }
+
+  .title__inner {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .title__crest {
+    --icon-size: 54px;
+  }
+
+  .title__motto,
+  .title__rule {
+    display: none;
+  }
+
+  .title__menu {
+    grid-template-columns: repeat(2, auto);
+    width: auto;
+    margin-top: 16px;
+  }
+
+  .title__minor {
+    grid-column: 1 / -1;
+  }
+
+  .vn__dialog {
+    padding: 16px 16px 14px;
+  }
+
+  .vn__text {
+    min-height: 2.2em;
+    font-size: 13.5px;
+    line-height: 1.8;
+  }
+
+  .vn__place {
+    top: 8px;
+  }
+
+  .vn__toolbar {
+    top: 8px;
+  }
+
+  .mirror {
+    padding-top: 30px;
+  }
+
+  .mirror__head {
+    display: none;
+  }
+
+  .mirror__option img {
+    aspect-ratio: 3 / 2.6;
+  }
+}
+
+/* 大屏留白 */
+@media (min-width: 1600px) {
+  :root {
+    --panel-w-left: 288px;
+    --panel-w-right: 312px;
+    --stage-max: 820px;
+  }
+}

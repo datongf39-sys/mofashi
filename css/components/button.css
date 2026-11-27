@@ -1,0 +1,145 @@
+/* ── 按钮 ── */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: 14px;
+  letter-spacing: .08em;
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur) var(--ease), background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .42) 46%, transparent 62%);
+  transform: translateX(-120%);
+  transition: transform var(--dur-slow) var(--ease);
+  pointer-events: none;
+}
+
+.btn:active {
+  transform: scale(.975);
+}
+
+.btn:hover::after {
+  transform: translateX(120%);
+}
+
+/* 主按钮 */
+.btn--primary {
+  color: #4A3232;
+  background: var(--grad-pink);
+  border-color: rgba(201, 168, 76, .55);
+  box-shadow: 0 8px 22px rgba(var(--shadow-color), .18), inset 0 0 0 1px rgba(255, 255, 255, .5);
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: .16em;
+}
+
+.btn--primary:hover {
+  box-shadow: 0 12px 28px rgba(var(--shadow-color), .24), inset 0 0 0 1px rgba(255, 255, 255, .6);
+}
+
+[data-theme="dark"] .btn--primary {
+  color: #FFF3EE;
+  border-color: rgba(212, 170, 90, .5);
+}
+
+/* 描边按钮 */
+.btn--ghost {
+  color: var(--text);
+  background: var(--surface-soft);
+  border-color: var(--line);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.btn--ghost:hover {
+  border-color: rgba(201, 168, 76, .68);
+  background: var(--surface);
+}
+
+/* 轻按钮 */
+.btn--quiet {
+  min-height: 36px;
+  padding: 0 14px;
+  color: var(--text-soft);
+  font-size: 13px;
+  letter-spacing: .12em;
+  border-radius: var(--radius-pill);
+  border-color: transparent;
+}
+
+.btn--quiet:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, .18);
+  border-color: var(--line-soft);
+}
+
+/* 危险按钮 */
+.btn--danger {
+  color: var(--danger);
+  border-color: rgba(164, 74, 74, .4);
+  background: transparent;
+}
+
+.btn--danger:hover {
+  background: rgba(164, 74, 74, .08);
+}
+
+/* 小尺寸 */
+.btn--sm {
+  min-height: 38px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+/* 全宽 */
+.btn--block {
+  width: 100%;
+}
+
+/* 图标按钮 */
+.icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--text-soft);
+  transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.icon-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, .16);
+}
+
+.icon-btn:active {
+  transform: scale(.94);
+}
+
+.icon-btn--sm {
+  width: 32px;
+  height: 32px;
+}
+
+/* 按钮内禁用态 */
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: .45;
+  pointer-events: none;
+}

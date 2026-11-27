@@ -1,0 +1,236 @@
+/* ── 镜厅 · 预设形象选择 ── */
+
+.mirror {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.4vh, 24px);
+  padding: calc(48px + var(--safe-t)) clamp(12px, 4vw, 28px) calc(18px + var(--safe-b));
+  background:
+    radial-gradient(80% 60% at 50% 42%, rgba(26, 16, 20, .42), rgba(16, 10, 12, .82) 78%),
+    linear-gradient(180deg, rgba(16, 10, 12, .55), rgba(16, 10, 12, .92));
+  cursor: default;
+  animation: mirror-in .5s var(--ease);
+}
+
+@keyframes mirror-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.mirror__head {
+  text-align: center;
+  display: grid;
+  gap: 3px;
+}
+
+.mirror__kicker {
+  font-family: var(--font-latin);
+  font-size: 9px;
+  letter-spacing: .32em;
+  color: rgba(228, 201, 126, .72);
+  text-transform: uppercase;
+}
+
+.mirror__title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 5vw, 26px);
+  letter-spacing: .18em;
+  color: #F6EAE3;
+}
+
+.mirror__sub {
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  color: rgba(246, 234, 227, .55);
+}
+
+/* 镜框 */
+.mirror__frame {
+  position: relative;
+  width: min(700px, 94vw);
+  padding: clamp(10px, 2vw, 16px);
+  border-radius: 46% 46% 20px 20px / 22% 22% 20px 20px;
+  background:
+    linear-gradient(160deg, rgba(240, 220, 158, .95), rgba(201, 168, 76, .9) 45%, rgba(140, 108, 50, .9) 100%);
+  box-shadow: 0 0 0 1px rgba(255, 246, 222, .55) inset, 0 24px 60px rgba(0, 0, 0, .45), 0 0 40px rgba(201, 168, 76, .18);
+}
+
+.mirror__frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 252, 240, .45);
+  pointer-events: none;
+}
+
+.mirror__glass {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(6px, 1.4vw, 12px);
+  padding: clamp(8px, 1.6vw, 14px);
+  border-radius: 46% 46% 12px 12px / 22% 22% 12px 12px;
+  background: linear-gradient(170deg, rgba(40, 26, 30, .9), rgba(24, 15, 18, .94));
+  overflow: hidden;
+}
+
+.mirror__glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, .18) 0%, transparent 28%, transparent 62%, rgba(255, 255, 255, .1) 78%, transparent 100%),
+    radial-gradient(90% 60% at 50% 0%, rgba(255, 244, 226, .18), transparent 70%);
+  mix-blend-mode: screen;
+}
+
+/* 单个形象 */
+.mirror__option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 160px 160px 8px 8px / 90px 90px 8px 8px;
+  overflow: hidden;
+  border: 1px solid rgba(228, 201, 126, .34);
+  background: #1A1014;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.mirror__option:hover {
+  border-color: rgba(228, 201, 126, .8);
+  transform: translateY(-2px);
+}
+
+.mirror__option.is-on {
+  border-color: var(--accent-soft);
+  box-shadow: 0 0 0 2px rgba(228, 201, 126, .55), 0 14px 34px rgba(0, 0, 0, .4);
+}
+
+.mirror__option img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 22%;
+  filter: saturate(.96) contrast(1.02);
+}
+
+.mirror__option::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgba(20, 12, 14, .82) 100%);
+  pointer-events: none;
+}
+
+.mirror__label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px) * 0);
+  color: rgba(255, 243, 233, .92);
+}
+
+.mirror__label b {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: .3em;
+  font-weight: 500;
+}
+
+.mirror__label i {
+  font-family: var(--font-latin);
+  font-style: normal;
+  font-size: 8px;
+  letter-spacing: .18em;
+  color: rgba(255, 243, 233, .55);
+}
+
+.mirror__mark {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(228, 201, 126, .8);
+  background: rgba(26, 16, 20, .6);
+  color: var(--accent-soft);
+  opacity: 0;
+  transform: scale(.7);
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.mirror__option.is-on .mirror__mark {
+  opacity: 1;
+  transform: none;
+}
+
+/* 底部确认 */
+.mirror__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.mirror__hint {
+  font-size: 11px;
+  letter-spacing: .16em;
+  color: rgba(246, 234, 227, .55);
+  text-align: center;
+}
+
+.mirror__confirm {
+  min-width: min(300px, 80vw);
+}
+
+.mirror__confirm[disabled] {
+  opacity: .42;
+  pointer-events: none;
+}
+
+@media (max-width: 520px) {
+  .mirror__frame {
+    width: 94vw;
+  }
+  .mirror__label b {
+    font-size: 12.5px;
+    letter-spacing: .2em;
+  }
+  .mirror__label i {
+    display: none;
+  }
+  .mirror__option img {
+    aspect-ratio: 3 / 4.1;
+  }
+}
+
+@media (max-height: 680px) {
+  .mirror {
+    gap: 10px;
+    padding-top: calc(38px + var(--safe-t));
+  }
+  .mirror__option img {
+    aspect-ratio: 3 / 3.4;
+  }
+  .mirror__sub {
+    display: none;
+  }
+}

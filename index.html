@@ -1,0 +1,303 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-theme="default">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#FDF6F0">
+<meta name="description" content="《魔法使入学计划》—— 伊瑟尔学院入学交互叙事原型">
+<title>魔法使入学计划 · 伊瑟尔学院</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAjX0lEQVR42u17eXyU1dn2dc6zzr4lkz0kBMMW2URAECFuuKBWNFGrtVI/sO779to6mdq6o0WtVeqCu05cKlhEUUNEECmyL0KAJGSfLLPPPPNs5/sjxCLV1r61fd/3+97zz/wmmfP8nnOd+77u6z73fYD/Hf91gwHkf1H4/2rHGQhjjDDGyAcPXWJ77erTKxljJBAIUMYYwf9rFjG44ABljHGHFvj1aF/1gm/7a/fV/fUcRhkLcf+jAWGDO0qP/Htv72eOZLKlYMeOld6mta/Pafno9aZ3AheUdcY35bLE/ryD60KWvwYk9Ffg/ZCD/NALJ8GgOfQ92rrGo5vCSNnhHGkaZoGSTlNNSUickpwse3On65GsO7Jvdzdx2tbLxfmbZEkyGTN1Q4m1pSOJna36/j3V1UHlkGWQuro6Ejzs+f9tAAgEAnToxUKhGm5C7inHWlw5U3mLxctL1mQqHGnWidDyVWtzu2Xb566RM04705o7/CqeGRXhHbs/TYUPPtXwwbufTPmPW3i3bC3lqF5pk+VhejppIWq2JZWJNYw585a9QyCjLsgIAftvAcDQrgcCoGeMvfdUu9013e5xZrMa2ZqIR7c/PfeaziWAduS8ltAzZ8o2z8tv3/fo8Ks++yxy5P8Xzp1r/fn/ObPMInMTecKqorGBlJJOvz/zsnu+HAK6trbe+C8DgDFGCCEMAD548uZjvG7XPIvFqRigqwda9m+vvnFx9Nvm1NfX05oaoGOHs9DoCN9betqll65uCHCrVwfNujrGhp55+Fjx7OLcPBum8bx+gqokY/2x2AunXf1I2xA3fNucfykAjAUoIYO7PiPnhoWSzTbCYbWvnHThnR8duWAQAoJBc2UMBAQgANsYut+V6gtPm3XVIx8wgAz95vAIcqSZv/jQzbajS/POzSiJaelk6qOTr37kj0e64L8cgCGT//iZu4bB0BZqmt6e4ymsn3zxLX3xrRtnqvFkudEVfttfW5s6clHf4A2ABgETDIQdAuW7uGXXS89NchcUTBlIayuqzj774JqlT4zVM201gkBVTRNfrb4y2PJtgH2fQf+xnQ9xJBg09yx79brcXP9Dgt3150kzLtCtliJv14aP1wkOyzsGj6QfyOAvoevreP7lM7cW7gjViAAQBMyuwEP+r+6+d3J9qIZ+W6irq6tjjDFiKkYLkcTjS4cV7dv/VuiqsVXHlo+ccHY4m023F5RVLtu1bNkkQsBYKMT9ywBgLMQRUmvsfHPpCe7C0ociifQTZYXjZDOTmJBsbymFzj6Op5VpecfNfpvU1hqEEPMvkn9wZyhPPErEwwPA7gcecKgex608FVpra+uNw/2YMXzt24QQVrVgwUDBzJMugWHWmKpBO7asTxGWnnPF1YvfcOaN6HLlOt94euGsHFJbawQCAfqDu8AQ467+w22jhxdP/MhZOMr9KCd4Lt679Upnbk6Fs7C4G+nUS9ajp7SxUIgjtbUGA0hdIEDcLaudI53jMqc//rhKAMYYo4QQs/np5+7UQMZXXjH/wh1PXGWPZ3uN6TfXZ454N/Y1lxwCJHXgq3OMVPqUvrb9RT3NOwIjZ553jsdp/9Xnn4VWtLcf+HHtHUtihxP0P2UBDIPavba23lgXuneELzf/KjMleNT+xBfnbPjTyaaenWDz5ZQaBI50KsUYYxQ1NebQ7GAwaI4fO/qkA90fCwRgoVANN7jBIAbBz3STpBhjRM9YWLQlMWQx9Mkrj/cMrvubLL8jFBJNVU9QUXZJsjtqdflOC29dn2jdvgcuuUQpqyy7Yc2T93kAkO9rCfzfMQ/GALL5o1ARrw08Fu/uX0TU9HGU7/zE1Dp25OVOWZdQUkLhmGN6j5xbH6gVNo26a3JBRdUvS8dPHNMw5t0/rN45JlxbS9jn192ZV+i0DjciSoQQwhhj6QmEsABAr/3z0smppHrxC1T6FYCBIUs4BIIK4BMAn+xd/5KzuytrHJWfKU5HLWcnB9SPaJmVk/P5RYSQn/1THDCUpzcEAm5CCHM6bAvt3rKcGfPv+hRO491kNB2tnHZxwDa2dKdFkG7s/eMzjiHtP5jtgVjDaRtnYCwvSqWUp8NFuzenrq6OAYDF4bXKNnvW63Ecu+X24FmHQOC8IyAYxHqMbHfMyHM5Ko4040PZJLfh2cBwr8P76uyLT9zBe0f+HMxYldY6txMxb2uOv+Titc/cXPXiuEtsTy9caP1PccCQn+7+/dLrFdrT6po45hnJmtd8cPvaS0XVvTQvxz+laNJRyJj60w8UjbkqCJjfFYa2vRa8O9He9dSMW58KH1xUYykpGWPs3AnkVE3YZpfFkbGu3tbw/s2zL5Y7O3cF69UV154mySPKq068/vdfDumND24+xVZkd2tVwXp1KDT2bV1RzFukN50qndpxIIGega437PkF7+QW5b/a3tT4sqzkd+ma+dHYn/70o6H1fF8LIIQQM1RTw8ke5wJnQcHthqJ36fF0P6LZ67SU2a6a5u96tn51rrVozM8HF8++Xvwh36MsVMOFQjVc07adb6cNV5YxRtavh/rFzgG5KhhUjf7oCqoZ8JYVDht23MkvLyk8tmTjxoacMx5fqTYO+DcPPifIGGNELLYKB5DhASAYDJosEKA5489od1eeND02oNZE0+nbjaTaqvS2H9/V3NlimEKX3e+53eL0njToj/Xke1vAkNDZ9Nii8SUVY7Ykde2j3njHe06Xe5oZ6X6s/OQTx6aUbEtOxZRvIDtkARufvt3FLOKUYy+9Z1UgwGgwSMyhiBAMBs0Pbj6r/N6Ny9teOOE3s2RPziquxGPkVI7h4z0Hf9dlSz+hu0YdqKqqUr+vGgWA1MEvr2EGS+5Z96WipbPTvSX+L3Jyh708EE5vqEj0Tye1tcbhUeVvWsDq2bMpABSMGT7RMczDRN5Somnqn/VsKuIaPeoxwzR+Rj2+vYd8/rAwxRCYW2DNHTX6ppKxE55YdX/N0cEgMRljpD5UQ2djNQWAOYuWNzc2Qo/IgsLZLDrN6nwq2scEp/9CV0o/WswX5dAhQbN/1f2uPe88OGFowd8006A5xDtEEjdpSuw/rA7hlnS8o9UmuT2iRQKRtbIvccB+6B2/fxQIBAJUzRqZWFSDnkqbVlmYomlqZyyauKV/48A2pyUzKRZdFi+/8cbo4WEqVINsJhZdZWRShoU4WhgLUBDCagEDAFK71pyrpRWLe/Ipr/rzciaLosAxkWdKdxez5RX7bJL7uIgQ+WSCvYsHYHryR19NKD+z4fpZFwF1MSD4DW1ACDFb3g2VG+GstGHp8xPN8sIym2yZ07GrdUw8zhhny6bUNkH9Wwcqf2UBs2fPNoLBoNl0YMNAx942Eo8qmmiRu/Krpz9aas2fUV5V2CQVFlX3796dGpKeG5cFrKwhwNfWwxh19g1r33j8qcePv/25BCFBkwDsg4duti0LzLVmzOweXctujsX2V1o07TSHz045t8MkssAEQ4NhkKI3nFMiW5IFeiAQINl06l0lHlnqyCRTqK+nOKQlhqIUY4xGY0qYSdxtJ/7yvk2nnTp/amZExdMKy/S0t4ZJe9N+W3v4VZEQwkDI9wNg7YMP2j+45uZy3mPmxiJtn2S0TPuwYZUJX1raaCsv+g2RJaOnp/e+yUuWaPWoH3xImjvqy064DyHN7vzT9shgGG3gAUa05G6HjXfm5lSdvKtv2gm92LBtvr04r1q184wnhOOsFsZJIoxkvOWypavF0/Jzz62bXUcLpv54Z8Fxl7w5ecmX2pDAmpisLPx80Y0yIYShvp5MuPTSlN4zcAdvGJUQyLPHZXNf95fk7xJYcodhxj/2Dj92+ntXBobXBwLC3yTBoZS054mQvcOeqE+wrg/2rN28avLUWTdVlFdNtRa5x/L5+Uh0dN/trJp0D2OMI4QY36kjGEPL0qWSKz9/jsfh+IQcf3xiTesaz7ikeIOlN3kDY1mnYSqM8naSyaSZXXaSWLhrqrO0dEI2k03bq09+BaGQQGprhwhRAKAdmfoOEXF2/853Raqe3b95HxJpY1lromVbe/e2t8qHTbhXznh3Tbrq8ltRV0fIEWkzPVxlAMCu3p2Ko7h0hsNZetzCZ97abXE5C9PJxBg+rSHZ1vlZB5f+LRsMdebhmd66P9zoXfvktRMBoA4gqK+l5fPnK7wW47Nq7EoAKO9VL7Qk9Fuoy+I0ZI2JTgthFpgWkZKsqrb6IsnNmpa+kFqlVNO1I8QvIzt5AOSPD5zt2Ln8t4+v+f3ts4PBoMkYIwyH/LquDowxYnZ23th3oK3FlETooGe6cnOyTXt2h12W4mnWorw8QgjD2LHkO12grq6OAICYyxcJEi/5fIWnrnjwziooyIWhpwa6up54bt7kk0ePPj6Burohafo1tbp9Bef5SyvunAXwdQB7vyufZ4wR+Oy9RKInrVn2QqlbFW8TBGrVhIQpeV3EEAUwxiD5cgCHLUyuuMJANuMl2cSplY/vyx7jqcsCYK50LGNkkps4nrT/xXQHiXdoRy0zTznQseLLqRlVXwLZDCOt+qeNPeckq+z2MJ4UAiCHwuF3APB1WCAeoig8S6Vdw4aNvCKZ6Gvq6dl1jm/uj649//evHNvw/PPyEOuvuuNHvh2hGgEAErHw8t6u9sWNgE4AVlrgZYQQRhlmMkqkCVnhRzaHsyxrN3VeiVOk0zBlETw4omVVJlpsYzeuWlZMkrHXeZs8P96wchSpJQbbuFGoDjbq42p/sWT6gvv3sUGhxtrv+V3Jlpsfsg1FoW2v3OfhpjsLhp173hVdHV/8LJkKC46cgrMUJpqZjOINjIHwbeU4etjpAwOAzzd/0QVNa7FJMrMRMibJRT7sVbftSzZvfsxaUnH16pYWdajQ4cpxW3t3WikATJ3/cPf0BQ+vDYVquI1PLxSqaoPqwMZVLsnhupaljBYKfjo4gxFOI1R2weAZiE0G9CxhusYEi2gdW1r+FBlWNk5wWiVeEB5jjNEtbWtsKxdd7v36RJgFCAsEaJaKKvL/wmOOwvxMbtnoJS2f1l+XIYk94MlOwmi51+eg0NWNS3fhWw9d6GH6lzUEAvwNzy7vHwh3PKhmNaqAt2w70LNqytyr5tnKyq+F7Nx/iIAoIYRNuWVpW3XwBeXwZKW0S7RxYtYGALJg+RXvzcszdN5CXZZiGBoBQIjdAcNuB7XIYDYRnEComuiDzIuny7J0UVZLM8HuOiW96v0pE8+9MUY6B/ghcyckaNaPHUsq7lrQM+HWW1OMMTDGSHn1fMXp9bWVjhy2uHTM1CqLK3eXbrCCcOv+xEDrnx+77sbLrd92RvANIbT6wIHC311wGXt41ZWvXXb0PRO8BcUVJ58waVQqFnnQmUqYopHtPiRAtF1vvVVgsfHjyz7f9CFmz6ZNmW0cIddngVfiAND+xaeVVGdHI5Zg1GE9FVlDMbNZEEEjmiiAcDKgZUHyc6D19UMgIvTYgGmwKGClJu/18NlYf3Xg+ee3nHrZZREsIji49vUqFhnoGDa3NrLt1Vfz7HZhPCHkQ9bQwDPGjEzbujBxekxmcEuyamwBILXt27Ozft5vFm9/4rr5x//m8gubyLOv9xwui+lf1N9PZV8O77FY8u+c7b9u7vItz9XpavTPpmIs4InBp/q6jERbUyMhhO1oCNlzhuesdBUXTSXBoBl1R+05eUX5ANAceHRC8/PPyxaBVJCMkgYyhFLDJUqWfMZTgBOJyRg42QampgGeB5fnh05TICRDqcwoTWSAdIKBp4ULJkwY1f3hhyIAyLJ4TpaiDAB8lfaEvdj/dMeWxstJdbVOCGGR1ubPsuEY5SnvF6nlQt6aeXlr18rXX7vhl3e4WcH5jnzDekjpkr+ygLIo5IjlYII6KhJuq//lOVUXnSlYbBv0mHq+E16SHog/0dPWFWlZ8cfz1UxCzh3vH6cxy1UMIIi6k6S6OsoCARqGsI/LyxOFTEpiTItDsoJBM5iQw8FUiUF0UKsDSEfA8wLUdBSCqxDM6YEhJMAxAjMlUxaPEQGI5crqGGnOnC1sR0hE1bx7/QBrCAT4oslnpwf2rd3HBpTFX72y7F3mMY5r3fDpO6bh+ixP9B+f1VPFtlzLpqlVC+6UiP+arvD+i+3E4L+TA1Jum26T8t2cnFzLiXZw4rBnBI4/imWJ3LWv+yPvpJNvsvmHHSvneK42E3RCx5am10Rf2dqdgYDw5d7XbEM+mhe8Junz+zMSpAmMGftM2QbCG5RxUWI4RDCOgRIAWhrQVfBWD7R4GJTjAYkDqJXxKUaVRKRFl6jFZOZEAKgPwhg6Os/L6XMBgBbXA9m+ZLslzzrXX17yi+NueiSbFdTz+rr6d+uKZkvrttPduWOuUYFOlfR9xcFm/04AepGrWmW3UyZ9+3NKvW02T0FhZ2fyx5qY+XTryt/Na/r01QWqmioyFL1SF8j2Te+9dh0AYOxYHLOwIAEAPRvq53VtectPJk/WqCzkUqt3pp5KNEnefEptNsaQBceJYKYG2ByAZAGxuEGZBhbrAJHsMDUZzDTBWURVcLvnwyT7AGDaNbEr97x9/2gA2JEXjgJA3qRZ61q+2nO5xcnP5qhasmfZH4ZlOw+Wb2hYdkZS6WOxCHeZ3emFqSnrB/qa0oLo/s5cgASDQRWKjkimKcbz5mKn3wtmCBMNLrt93OU3ef1FxYvd+ZymJFP1nGgePOn624/r39pYl8x2yUN5ucbSO/gkl9kRCoga9JdFl302hVCidnYxRgQCSkApBxAGKrsBZxEIz4OKEoggwkjEQFMZovu9plg5vJIIfGI/7K8AAGEsTkBVAKitrTeaV719XHTb53fwLLXb0BKCOhD70D981Fh3YdFzFz39Rmssm2myaPaSgd7utM1CH/blFLiJYaYGI36QfQOAIVKQJJb15I/3rvhJ7WNKOnyzz+eOK3FTTna3nuYcVm7JHVE1bvuaVUtcXt8VVr93GbU72qf95Pp454a3ZzG2USie+tO9OXKP4nDnjLMua/hC1bUn+JICmYg2AykVRLDChAkqusCoCCLYwQwD1OqDyQngqAxmtTPOayMAScLqvCy+64+uTS8FxpTMXvhi5bzb9rNQSGx/7bUSh0PeaTK2cPxZP9qkJLLbN6xcf4ejJL86pzB3zPpnbxxHiFdORiNbk13xUxrefOnPFocz18TAwGDI/6swGBz8Qo2owenOIKCfbO5oJEx4zkjHPcmoOE7t6WGGYC/Jq6gYB0LnRVvafuUZPeMZxhiJbH472tQUpjtCIZFMrlUBbDzrxBPzfm2aL/5i/rx8Mb/gfL2vk3HETXRBAJgJUCvAOBAqwtD6AdECQp3MYDEIJkf272y5ZcSsOesO5RwdALBixQqpLZmknKqSnGlnxCPrG0+CxNULdvvxRhH/RiIcns0ZCrM5i+YpiXQHn9O+bdLEwoMNeyISdD0j5HqUb9UBweAhTR9Vw05PzgWN9z/MZaLpiLPQtduiaEeB5Jd17wnDMFs1UaKunv2tUyZesnBLQyDAd7/0oVRw6XlbAWBzaFFRomXT7zkD+3VGB3qisbIDPQMvlepcjtVTfIKeioPjrMTkFVDJAXAymJ4ENBVUEWAmeiDmFZPwQHxNWyYmNu/6/J58lztDeDlfVzMFB9Z8uKD0xzf0ADjYHHhe9kyb1Qxg8v5lr9yUb3NO72tqHfD4nZBs/mMEe/tqb761v3tTh37K5HPPyWgD3LnXPJ48smjCH1a+Qmm5Jd4dM1qcsvxkrn14kmr649lC5bNMjJvVdzBBMmZ4ba7XmXFavCcwxraCwOhZ/u5JAJbtfj800pXnXGwvKJiDjAKoCqx2H5jIX2KYiOiSxSQ64VlzJ6jPCpaXBBM9QDYBLmOBGY+Ac+cSw2phHl6beHzO2Jm81QlwAmASSFIu8quOWbpn5et3jDztwq2kkPewjRv7yOTJmjvHU8ql0mpzc9OLIj3mZHCepI4924y4bxIVfWvd9v4mJdEVOCzp+xoA7vBjsItvecQ4+9xxeiqSPsgT77Wyy3k+z0kFzDDC6Vh//0efLbtryuhjf+0dVXlWh3f3kx24jZYv/OXuM6k5y1VR8mrB8LKpWc3UM9EBM5tRmK6plOd5TnR67ESyUdidgEMEEmkQxkAsBCSaBpgBUlQIeP2gvEB4YoqGqkBTVFNLZw01lTCJSU27y14Z7+s749zcsq8m/sfNW8qye8RHnn3I5i2rXMonDN/HL/3hQV/5qOm2XAz4/K4F+Y5htdGEktpx4LO7EgPYtGzdZrWxsfG70uFBZrSnfAlT7N8X6+953kgCid70rEw6cobORxqDL68aSHYlj9I0s9i6lx/Zi7D50vjxVuLNfcnlz6nURbsGQ+cBk6c85XhJhkE5puuMmSYDDA3gFSBXAHgO0AwwYoLZGRjRQAwdME3oRASjImAalBDGE47wjBm8Lto1p99fKhflvRAac6q3pQy6S8qbyquGG7LtmLPO+7lV1dpaIwcP/NjlLD5KBUU81rYIUOITRkxVhk6sviMZGqzF2ZJ8hyS47XGjaTFRBl52ujws1+EX9ZT+83XP3jXbpBYSPTjAok39udXBRr309LnneUeUlhC31xAtdgGEgLc6wFksIKIMXrYTwlFCADA1CSMeh6mkQKgCpiRARBOmpoDpOkwjC8Z0UF4G4WWAUoDjwYkyGGXgJVEQPD7dV1Hiz50z7ZxgsFFPf77Plt7Ry5SIbigWZTRMchGnFZBIe6bN9OrXHOzavcPtyB2YfMUV2tCZx+HjyHo6nR8MGpecPlXgHXLJpuVLFleWzHynv0//TM2mHFQQ3IbpdVKOK7WauvWqGdNXE5+nrnhy1XBHUTkjHEdNXQEhBIRyoKIEBgJQAYTwMDIxaKkUmG6AgkALt4OIVpiUA5XsAKEAyOAcZoKYBgjHg/Li4KdkgWB1MBgqSfRF5BvOn/e+1e+9K9mXGhNPKwdU9NK+zvR6NWrcgbbGurf/+MnB0srS8g5rZv3y5RtZdXU1+/uFEcbI6ro6DkXGj5Jp46uRlSNM3iadEW/VmiN9HWM4vmgU1clRxRW+gkRff7e9JKfSO7rMqasKeMkCQbaA8gI4UQblOIByIFSAnk1CjfTCyCpgWhaiZIGeiIJ3ukFEDkSQAE4AJ1rBSTaYugojk4KWTsHQtMGqi2GCEYpUIoqu9V/FJFHYkj/uqKrmxr2drjxrf1+27U1/aUGisKLQte7tzX8itt5xPDX2zF7w4O7vKpl/W0cFnR8MGldfWK1QKoxLpEinJJEzGceuYLoQE2WjSEskV3GyXOS1yZNdVSNF3m4nqe42ZBMxJPp7EO9qR6K3C+mBfiixXmiZJHjJBipI0JUMDM0ABCtACQRZgqGroJRCdOTA1E0kw+2ItjYh2tqCTLgfZkKFnsyC6Sa0tAJqscJgTBIzapkmCfv62jvXmELaDY4rdruEywkvbm7bt3fAbmXWmf/n/rUA6Lft/ncXRw+Vx9a9eO9pWc3Qqy//5Uc7Voa8ybDiSkQOjrNY5HOsquwacUzVOWmXBcm+Xg6Ug5KMw1AVmLoOShlM3QAzTRCTgQoCHPkFcBWUguM4UMKB6RlIsgAqcNBNHv1tLYh2tIGZAOG4QVfiKHjBAsnmAOUFUI4D5QQomZShHegm0WRq2UB/Z29vqv/1VF98z5VPv9gJAA3P3HaBKFo+mXFpMPy3Gib+Vn8AEbuNJkup8/d7G996JqeoKJtyxlJdeyzbk7HWDo+LTYPXTlu//ALZdBai1Q7JbmOi1U04UQTlKGO6BkPLwtRU6Ik06d3ZhO6du1B49HjklldCU1PgJAk9za1o274DhPDgrRZYPT4QnmcMbND3KUd004CZyrJsOkPMrAYiUmqxi0xpPVihWZy7Jo0cXVMyocJ93jU/UXrbOnONdGTluPNvCA/WEIn5D7fIsEONW2uX/nq41e1+b+LMGaOSUQXt2/uQ6I8kc3M5Lq5rYjScAC/JhIJSU9ORUXTo2SzMrH6IzgyYTIXosJi+XJ9JKEdSkV7OP3IkikePRvvunWjbvhOu3HzDMAwWG4hRLa1SUZDB8SIESYRst4LjKbM57ARgMJhhgjBmpKJINvcrcZufq6j0y8NPmgj0hbF9w6YX1Xj8juX7Yj1/r32OfJ8W2CevPHP4zLPOespfNGpkvJcrZdE+RJt3I9bVD03TkTEMGJoe1Q0CxgluRsy00y7FOJ5zQtc1BuImugldVeAsyYOzrNBU03HwdgtR4gkmSnb0N7XR/pZOEFAQXoLL6YjwNkmEyWLplJIrCbwgCkIrEbg8q1WSBU4EM03wPIPi9sNe6lU9XnT3HNz75uSa228+ss/oP90kFaqp4Wrr640HfjZn5FEVFScOHznbrSi0oG3TVhdjVEorsRRvFSodNp+7r61/qd3n+TV4mmFZtdrn7IvEk9Jc2co3uQXR1dcXOTqVihxLKDk9mTaRTmrIH+aFnkmhY+/B990O50an7NquOOWsxSNV8InI632s8Fh/Sek7hqE1Jfp67tKg3M1zIuNNSxNjZi/P01TB2BFJkK7kQNvW8Ie/evX1pxkz6urq8H2aJ/9uX139rl2MBQL0+N8+23fuzGOURKzVJrt9u+S8SiuoON5m85VxEPvTapaT7ILd7fN2FpcUHt3fG//qnPvv/fCCOede5/QWn990oOeFi5585PW3Nm975axhlSmHw5lbNKxUYclsS9ue5kdvbWy4evnePQ3z5lc7SsZUPMnZbb1n3/Pomz+dW/vrstK80nQy9l4imz5JJ7LL7vJ7SiqHFxaUldjyi4v3JuO79ne2f9VrcRT+6ZZVaxVCCBobG9kP2ik6FBnWPHjPyUJe8S91OE8QJAecEtDW3Iru7oEeqMmXi4Y5e2wu/7hkNOpNqJ13xFOivSS/YiXRVWfnvubZFz9+X+MhvcHjy+Xi6psXqdWNjToAbH35nhOKRo1sbO+MHGhr2n+RzNlKRMF/vcJSDQd37mxSMjk+X2nJ5T6P4+icHC8cbps20N9GWTb2lNLZ9XB18IGWI1v2f9BW2SFOuGQcbNWnXVLrcVQUubylloH+5P7A3W+HdqEx/dFDgXnRqDiKUpwkWpku2LQuU5Wac/JzauLRpLHy1dXTH1q3LHHks/9wY4332ONnfJxfUqx2dHS+1dMamSQQyzFaioRzvPl73U7LboFsD5VfFGx5+faHTvAVWyci28a1dWxZt/DRlesPL/D+S3uFhzgBAJ654ezJvMVaBrtt76Spk4bbRPddyT42OdatItIbQSwaVXleebPy6PL+rBrlE8nIcIETex0e53uUaZ9O/skvupobQvmRaN+Jqb7O0zQ1axH5oh6Ol0o79h0cAG87o3L4yFxvnh3+8nxEwsl0f1/Hi1u3ffCnVDpKNTW97crFH7SwUIhDTa35n+kVJv/MdTcCsOduurKkcJj9roKy0p8cNabCGu7nzd79aXWgo2vXnl0Hbjj9ohPH8Tx/dGdH/O7fLj+vf9GideLe91dNczisV7pcDr23t99jmPqTs+bf/R4hhK0ILHZWTB59Dc8zz4Htu952O3035FUUnmgvluzp7oSsZtn+cPv+hvC2Hfec/diSg4dvyL/9wsSQS6y78UZLuy/tzfH7LiHEPiab0Lb3h9sabB5zb17pKb6VX110MBiEyQCy8uGfn0o522yT8ft9TmFNd2+qyulyzrDYhW3p/drL1cGgDgAfPvB4YZi2CHyy2yeL/mNkh6WQQ3rjKdf9diUAoyEQ4GfXBY1/9ubID34ZaRYgX3rHheOtkq2IiqKVMdZrl50JyWtPKP0xJonsZ4yQVXOuW7QSs2ZxaGzU3/7VbaPzSmwXGMAam78opqdSOUQmLqoqlt7OnvhAf9+uJcEX9jUC+n/XS1OEMQbU19OhGnwgEKAj1fZcwSaX2OxWv+Rw2J1OK6cbJEYIc2mqZiHEMG12pyA5bEnR44pxoC4AQDYTS2b1ZpZMdY+be1Xk8Kbtmtp68x8lun+rBRxqVP7W213rQou8ph6XqaoRIjkEzgS1Oiy6IphaTu4wSLw9XjBhTupINxtqkPyfeIVw8FboP9DDzxgjodC/7+Lkv/tm5jduRRz5Gj/UVbj/Hf/A+L8gdNTIXx8LUwAAAABJRU5ErkJggg==">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components/button.css">
+<link rel="stylesheet" href="css/components/panel.css">
+<link rel="stylesheet" href="css/components/modal.css">
+<link rel="stylesheet" href="css/components/field.css">
+<link rel="stylesheet" href="css/components/toast.css">
+<link rel="stylesheet" href="css/screens/title.css">
+<link rel="stylesheet" href="css/screens/envelope.css">
+<link rel="stylesheet" href="css/screens/letter.css">
+<link rel="stylesheet" href="css/screens/main.css">
+<link rel="stylesheet" href="css/screens/vn.css">
+<link rel="stylesheet" href="css/features/location-picker.css">
+<link rel="stylesheet" href="css/features/character-sheet.css">
+<link rel="stylesheet" href="css/features/mirror.css">
+<link rel="stylesheet" href="css/features/notices.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<main id="app" class="app">
+
+  <!-- ─────────── 标题 / 进入游戏 ─────────── -->
+  <section id="screen-title" class="screen screen--title is-active">
+    <div class="title__bg" aria-hidden="true"></div>
+    <div class="title__scrim" aria-hidden="true"></div>
+    <div class="dust dust--title" aria-hidden="true"></div>
+
+    <div class="title__inner">
+      <div class="title__crest"><img class="crest-img" src="assets/img/ui/crest.webp" alt="伊瑟尔学院校徽"></div>
+      <p class="title__kicker">ETHAEL ACADEMY</p>
+      <h1 class="title__name">魔法使入学计划</h1>
+      <div class="title__rule" aria-hidden="true"><i></i><b></b><i></i></div>
+      <p class="title__sub">伊瑟尔学院 · 入学叙事</p>
+      <p class="title__motto" data-bind="motto-latin"></p>
+
+      <nav class="title__menu">
+        <button class="btn btn--primary" data-action="start">
+          <span data-icon="envelope" data-icon-size="20"></span>
+          <span>开始入学</span>
+        </button>
+        <button class="btn btn--ghost is-hidden" data-action="continue">
+          <span data-icon="scroll" data-icon-size="20"></span>
+          <span>继续入学</span>
+        </button>
+        <div class="title__minor">
+          <button class="btn btn--quiet" data-action="settings">设定</button>
+          <button class="btn btn--quiet" data-action="about">关于</button>
+        </div>
+      </nav>
+
+      <p class="title__foot">界面原型 v0.1 · 手机端优先</p>
+    </div>
+  </section>
+
+  <!-- ─────────── 信封 ─────────── -->
+  <section id="screen-envelope" class="screen screen--envelope">
+    <div class="env__paper" aria-hidden="true"></div>
+
+    <div class="env__stage">
+      <button class="envelope-art" id="envelope" type="button" aria-label="轻触火漆校徽，启封录取通知书">
+        <img class="envelope-art__img" src="assets/img/ui/envelope.webp" alt="象牙白信封，封口压着伊瑟尔学院的火漆校徽">
+        <span class="envelope-art__pulse" aria-hidden="true"></span>
+      </button>
+      <p class="env__hint" id="env-hint">轻触火漆校徽，启封</p>
+    </div>
+
+    <button class="btn btn--quiet env__skip" id="env-skip" data-action="skip" type="button">跳过</button>
+  </section>
+
+  <!-- ─────────── 通知书 ─────────── -->
+  <section id="screen-letter" class="screen screen--letter">
+    <div class="letter__bg" aria-hidden="true"></div>
+    <div class="letter__wrap">
+      <article class="letter" id="letter">
+        <div class="letter__corner letter__corner--tl" aria-hidden="true"></div>
+        <div class="letter__corner letter__corner--br" aria-hidden="true"></div>
+
+        <header class="letter__head">
+          <span class="letter__crest"><img class="crest-img" src="assets/img/ui/crest.webp" alt="伊瑟尔学院校徽"></span>
+          <p class="letter__school">ETHAEL ACADEMY</p>
+          <h2 class="letter__title">录取通知书</h2>
+          <p class="letter__latin">LITTERAE ADMISSIONIS</p>
+        </header>
+
+        <div class="letter__body">
+          <p class="letter__line">兹录取 <button class="letter__blank" type="button" data-field="name">待填姓名</button> 同学，</p>
+          <p class="letter__line">为伊瑟尔学院本年度新生，以 <button class="letter__blank" type="button" data-field="race">待填种族</button> 之名入学。</p>
+          <p class="letter__line letter__line--soft">自入学之日起，你将于此修习术法，观星问渊；</p>
+          <p class="letter__line letter__line--soft">亦将于此遇见同行之人，共度漫长学期。</p>
+          <p class="letter__line letter__line--gap">请携此函，前往学生事务大厅办理入学登记。</p>
+        </div>
+
+        <footer class="letter__foot">
+          <div class="letter__motto">
+            <p class="letter__motto-latin">Aspice Astra, Scrutare Profunda</p>
+            <p class="letter__motto-cn">仰观苍穹之无垠，俯察渊识之无终</p>
+          </div>
+          <div class="letter__sign">
+            <p>伊瑟尔学院 谨启</p>
+            <span class="letter__seal" id="letter-seal"><img class="crest-img" src="assets/img/ui/crest.webp" alt="伊瑟尔学院火漆校徽"></span>
+          </div>
+        </footer>
+
+        <p class="letter__hint" id="letter-hint">点击横线，填写姓名与种族</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ─────────── 游戏主界面 ─────────── -->
+  <section id="screen-main" class="screen screen--main">
+    <div class="main__bg" id="main-bg" aria-hidden="true"></div>
+    <div class="main__scrim" aria-hidden="true"></div>
+    <div class="dust dust--main" aria-hidden="true"></div>
+
+    <header class="topbar" id="topbar">
+      <button class="icon-btn" type="button" data-panel-toggle="left" aria-label="展开今日面板">
+        <span data-icon="menu" data-icon-size="22"></span>
+      </button>
+
+      <div class="topbar__date">
+        <span class="topbar__phase" data-icon="sun" data-icon-size="18"></span>
+        <span class="topbar__day">入学日</span>
+        <span class="topbar__dot" aria-hidden="true"></span>
+        <span class="topbar__time">上午</span>
+      </div>
+
+      <div class="topbar__spacer"></div>
+
+      <button class="topbar__wallet" type="button" data-wallet="gold" aria-label="金币（未开放）">
+        <span data-icon="coin" data-icon-size="18"></span><b>—</b>
+      </button>
+      <button class="topbar__wallet" type="button" data-wallet="crystal" aria-label="魔力水晶（未开放）">
+        <span data-icon="crystal" data-icon-size="18"></span><b>—</b>
+      </button>
+
+      <button class="icon-btn topbar__bell" type="button" data-action="notifications" aria-label="通知">
+        <span data-icon="bell" data-icon-size="21"></span>
+        <i class="topbar__badge" aria-hidden="true"></i>
+      </button>
+
+      <button class="topbar__who" type="button" data-panel-toggle="right" aria-label="角色面板">
+        <span class="topbar__avatar" id="topbar-avatar"></span>
+        <span class="topbar__name" id="topbar-name">新生</span>
+      </button>
+
+      <button class="icon-btn" type="button" data-action="settings" aria-label="设定">
+        <span data-icon="settings" data-icon-size="20"></span>
+      </button>
+    </header>
+
+    <div class="main__body">
+      <aside class="panel panel--left" id="panel-left" aria-label="今日面板">
+        <div class="panel__head">
+          <h2 class="panel__title">今日</h2>
+          <button class="icon-btn icon-btn--sm" type="button" data-panel-close aria-label="收起">
+            <span data-icon="close" data-icon-size="18"></span>
+          </button>
+        </div>
+
+        <section class="panel__block">
+          <h3 class="panel__label">课程表</h3>
+          <div class="schedule" id="schedule-list">
+            <div class="schedule__row is-empty"><span class="schedule__slot">—</span><span>课表将在选课后生成</span></div>
+          </div>
+        </section>
+
+        <section class="panel__block">
+          <h3 class="panel__label">当前地点</h3>
+          <button class="place" type="button" id="place-card" data-action="move">
+            <span class="place__icon" id="place-icon" data-icon="leaf" data-icon-size="24"></span>
+            <span class="place__text">
+              <b id="place-name">中央广场</b>
+              <i id="place-en">Forum Centrale</i>
+            </span>
+            <span class="place__arrow" data-icon="chevronRight" data-icon-size="18"></span>
+          </button>
+        </section>
+
+        <section class="panel__block">
+          <h3 class="panel__label">快捷行动</h3>
+          <div class="quick">
+            <button class="quick__item" type="button" data-action="sheet">
+              <span data-icon="user" data-icon-size="20"></span><span>角色信息</span>
+            </button>
+            <button class="quick__item" type="button" data-action="move">
+              <span data-icon="compass" data-icon-size="20"></span><span>前往他处</span>
+            </button>
+            <button class="quick__item" type="button" data-action="settings">
+              <span data-icon="palette" data-icon-size="20"></span><span>主题配色</span>
+            </button>
+          </div>
+        </section>
+
+        <p class="panel__note">属性、金币与课程数值将在后续版本开放。</p>
+      </aside>
+
+      <section class="stage" aria-label="叙事与行动">
+        <header class="scene-head">
+          <p class="scene-head__en" id="scene-en">Forum Centrale</p>
+          <h1 class="scene-head__name" id="scene-name">中央广场</h1>
+          <p class="scene-head__meta">伊瑟尔学院 · 公共区域</p>
+        </header>
+
+        <div class="stage__spacer" aria-hidden="true"></div>
+
+        <div class="narrative" id="narrative">
+          <div class="narrative__cap" aria-hidden="true"><span></span><i></i></div>
+          <p class="narrative__text" id="narrative-text"></p>
+        </div>
+
+        <div class="action-bar" id="action-bar"></div>
+      </section>
+
+      <aside class="panel panel--right" id="panel-right" aria-label="角色面板">
+        <div class="panel__head">
+          <h2 class="panel__title">角色</h2>
+          <button class="icon-btn icon-btn--sm" type="button" data-panel-close aria-label="收起">
+            <span data-icon="close" data-icon-size="18"></span>
+          </button>
+        </div>
+
+        <section class="panel__block">
+          <div class="profile" id="profile-mini"></div>
+        </section>
+
+        <section class="panel__block">
+          <h3 class="panel__label">当前任务</h3>
+          <ul class="quests" id="quest-list"></ul>
+        </section>
+
+        <p class="panel__note">属性简览将在后续版本开放。</p>
+      </aside>
+    </div>
+
+    <div class="drawer-veil" id="drawer-veil" aria-hidden="true"></div>
+  </section>
+
+</main>
+
+<div id="vn-root"></div>
+<div id="modal-root" class="modal-root"></div>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<div id="transition-veil" class="veil" aria-hidden="true"></div>
+
+<script src="js/core/namespace.js"></script>
+<script src="js/core/dom.js"></script>
+<script src="js/core/eventbus.js"></script>
+<script src="js/core/storage.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/theme.js"></script>
+<script src="js/core/router.js"></script>
+<script src="js/core/scene.js"></script>
+
+<script src="js/data/school.js"></script>
+<script src="js/data/races.js"></script>
+<script src="js/data/departments.js"></script>
+<script src="js/data/affinities.js"></script>
+<script src="js/data/presets.js"></script>
+<script src="js/data/public-areas.js"></script>
+<script src="js/data/scene-meta.js"></script>
+<script src="js/data/opening-script.js"></script>
+<script src="js/data/encounter-scripts.js"></script>
+
+<script src="js/ui/icons.js"></script>
+<script src="js/ui/modal.js"></script>
+<script src="js/ui/toast.js"></script>
+<script src="js/ui/avatar.js"></script>
+<script src="js/ui/race-picker.js"></script>
+
+<script src="js/vn/vn-engine.js"></script>
+<script src="js/vn/vn-view.js"></script>
+
+<script src="js/features/letter-entry.js"></script>
+<script src="js/features/mirror-picker.js"></script>
+<script src="js/features/character-sheet.js"></script>
+<script src="js/features/location-picker.js"></script>
+<script src="js/features/notifications.js"></script>
+<script src="js/features/settings-modal.js"></script>
+<script src="js/features/about-modal.js"></script>
+<script src="js/features/main-topbar.js"></script>
+<script src="js/features/main-panels.js"></script>
+<script src="js/features/main-actions.js"></script>
+
+<script src="js/screens/title.js"></script>
+<script src="js/screens/envelope.js"></script>
+<script src="js/screens/letter.js"></script>
+<script src="js/screens/main.js"></script>
+
+<script src="js/bootstrap.js"></script>
+</body>
+</html>
+
