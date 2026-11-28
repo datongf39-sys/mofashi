@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="css/features/mirror.css">
 <link rel="stylesheet" href="css/features/notices.css">
 <link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/features/academy.css">
 </head>
 <body>
 
@@ -182,6 +183,7 @@
             <span class="place__text">
               <b id="place-name">中央广场</b>
               <i id="place-en">Forum Centrale</i>
+              <span class="place__path" id="place-path">公共区域</span>
             </span>
             <span class="place__arrow" data-icon="chevronRight" data-icon-size="18"></span>
           </button>
@@ -202,14 +204,14 @@
           </div>
         </section>
 
-        <p class="panel__note">属性、金币与课程数值将在后续版本开放。</p>
+        <section class="panel__block"><h3 class="panel__label">此处的人</h3><div id="npc-list"></div></section>
       </aside>
 
       <section class="stage" aria-label="叙事与行动">
         <header class="scene-head">
           <p class="scene-head__en" id="scene-en">Forum Centrale</p>
           <h1 class="scene-head__name" id="scene-name">中央广场</h1>
-          <p class="scene-head__meta">伊瑟尔学院 · 公共区域</p>
+          <p class="scene-head__meta" id="scene-meta">伊瑟尔学院 · 公共区域</p>
         </header>
 
         <div class="stage__spacer" aria-hidden="true"></div>
@@ -239,7 +241,7 @@
           <ul class="quests" id="quest-list"></ul>
         </section>
 
-        <p class="panel__note">属性简览将在后续版本开放。</p>
+        <section class="panel__block"><h3 class="panel__label">属性</h3><div id="attribute-list"></div></section>
       </aside>
     </div>
 
@@ -269,8 +271,28 @@
 <script src="js/data/presets.js"></script>
 <script src="js/data/public-areas.js"></script>
 <script src="js/data/scene-meta.js"></script>
+<script src="js/data/faculty/lucis.js"></script>
+<script src="js/data/faculty/umbrae.js"></script>
+<script src="js/data/faculty/silvae.js"></script>
+<script src="js/data/faculty/fornacis.js"></script>
+<script src="js/data/faculty/mentis.js"></script>
+<script src="js/data/faculty/belli.js"></script>
+<script src="js/data/faculty/abyssi.js"></script>
+<script src="js/data/faculty/stellae.js"></script>
+<script src="js/data/faculty-locations.js"></script>
 <script src="js/data/opening-script.js"></script>
 <script src="js/data/encounter-scripts.js"></script>
+<script src="js/data/gameplay.js"></script>
+<script src="js/core/campus.js"></script>
+<script src="js/data/academy.js"></script>
+<script src="js/data/social.js"></script>
+<script src="js/core/school-calendar.js"></script>
+<script src="js/core/academy.js"></script>
+<script src="js/core/registrar.js"></script>
+<script src="js/core/social.js"></script>
+<script src="js/features/social-panels.js"></script>
+<script src="js/features/academy-panels.js"></script>
+<script src="js/features/function-panel.js"></script>
 
 <script src="js/ui/icons.js"></script>
 <script src="js/ui/modal.js"></script>
