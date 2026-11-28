@@ -15,6 +15,7 @@
 
   function open(options) {
     const opts = options || {};
+    if (MGP.game.state.openingDone) return MGP.functions.profile();
     const mode = opts.mode || 'edit';
     const state = MGP.game.state;
     const form = Object.assign({}, state.player, {
@@ -61,8 +62,7 @@
     const genderChips = dom.el('div', { class: 'chips' });
     [
       { id: 'm', label: '男' },
-      { id: 'f', label: '女' },
-      { id: 'other', label: '其他' }
+      { id: 'f', label: '女' }
     ].forEach(function (g) {
       const chip = dom.el('button', {
         class: 'chip' + (form.gender === g.id ? ' is-on' : ''),
@@ -123,6 +123,7 @@
           form.avatarId = '';
         }
         refreshIdentity();
+        refreshParents();
       }
     });
 
@@ -152,55 +153,15 @@
       deptGrid.appendChild(card);
     });
 
-    /* ── 魔法亲和 ── */
-    const affChips = dom.el('div', { class: 'chips' });
-    const affHint = dom.el('p', { class: 'field__hint', text: '最多选择 2 项。' });
-    MGP.data.affinities.list.forEach(function (aff) {
-      const on = form.affinities.indexOf(aff.id) >= 0;
-      const chip = dom.el('button', {
-        class: 'chip' + (on ? ' is-on' : ''),
-        attrs: { type: 'button' },
-        dataset: { aff: aff.id }
-      }, [
-        dom.el('span', { style: { '--icon-size': '14px', display: 'inline-flex' }, html: MGP.icons.get(aff.icon, 14) }),
-        dom.el('span', { text: aff.name })
-      ]);
-      chip.addEventListener('click', function () {
-        const exists = form.affinities.indexOf(aff.id) >= 0;
-        if (exists) {
-          form.affinities = form.affinities.filter(function (id) { return id !== aff.id; });
-        } else {
-          if (form.affinities.length >= MGP.data.affinities.max) {
-            affHint.textContent = '最多只能选择 2 项，请先取消一项。';
-            affHint.classList.add('field__error');
-            return;
-          }
-          form.affinities.push(aff.id);
-        }
-        affHint.textContent = '已选 ' + form.affinities.length + ' / 2 项。';
-        affHint.classList.remove('field__error');
-        dom.qsa('.chip[data-aff]', affChips).forEach(function (node) {
-          const selected = form.affinities.indexOf(node.dataset.aff) >= 0;
-          node.classList.toggle('is-on', selected);
-          node.toggleAttribute('disabled', !selected && form.affinities.length >= 2);
-        });
-      });
-      if (!on && form.affinities.length >= 2) chip.setAttribute('disabled', 'disabled');
-      affChips.appendChild(chip);
-    });
-
-    /* ── 外貌 ── */
-    const appearance = dom.el('textarea', {
-      class: 'textarea',
-      attrs: { placeholder: '可选。用于角色扮演时的外貌提示。', 'aria-label': '外貌描述' }
-    });
-    appearance.value = form.appearance || '';
-
+    const parentsHost=dom.el('div');
+    const parents=(form.parents?.length===2?form.parents:['human','elf']).slice();
+    function refreshParents(){dom.clear(parentsHost);if(form.raceId!=='mixed')return;parentsHost.appendChild(dom.el('p',{class:'field__label',text:'双亲种族（请选择两个不同的非混血种族）'}));[0,1].forEach(function(i){const select=dom.el('select',{class:'input',attrs:{'aria-label':'双亲种族'+(i+1)}});MGP.data.races.list.filter(function(r){return r.id!=='mixed';}).forEach(function(r){const o=dom.el('option',{attrs:{value:r.id},text:r.name});select.appendChild(o);});select.value=parents[i];select.addEventListener('change',function(){parents[i]=select.value;});parentsHost.appendChild(select);});}
+    refreshParents();
     const body = dom.el('div', { class: 'sheet' }, [
       identity,
       section('基本信息', 'IDENTITAS', [nameField, basic]),
       section('种族', 'GENVS', [
-        raceHost,
+        raceHost, parentsHost,
         dom.el('p', { class: 'field__hint', text: '更换种族后，形象会同步为该种族对应性别的预设。' })
       ]),
       section('学部', 'ORDO', [
@@ -208,14 +169,13 @@
         deptError,
         dom.el('p', { class: 'field__hint', text: '学部影响后续课程分配与部分剧情。' })
       ]),
-      section('魔法亲和', 'AFFINITAS', [affChips, affHint]),
+      section('学习方向', 'STUDIUM', [dom.el('p',{class:'field__hint',text:'主修魔法随学部确定，天赋亲和随种族确定；均无需手动选择。跨学部及非亲和魔法仍可学习，具体课程后续开放。'})]),
       section('身世背景', 'ORIGO', [
         dom.el('div', { class: 'sheet__locked' }, [
           dom.el('span', { text: '身世背景将在后续版本开放。' }),
           dom.el('em', { text: 'LOCKED' })
         ])
-      ]),
-      section('外貌描述', 'SPECIES', [appearance])
+      ])
     ]);
 
     refreshIdentity();
@@ -234,6 +194,8 @@
           label: mode === 'register' ? '确认登记' : '保存修改',
           kind: 'primary',
           onClick: function (m) {
+            if (!['m','f'].includes(form.gender)) { MGP.toast.show('请选择男或女。'); return; }
+            if(form.raceId==='mixed'&&parents[0]===parents[1]){MGP.toast.show('请选择两个不同的双亲种族。');return;}
             if (!form.departmentId) {
               deptError.classList.remove('is-hidden');
               deptGrid.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -246,8 +208,8 @@
               raceId: form.raceId,
               avatarId: form.avatarId,
               departmentId: form.departmentId,
-              affinities: form.affinities.slice(),
-              appearance: appearance.value.trim()
+              parents: form.raceId==='mixed'?parents:[],
+              affinities: Object.keys(MGP.campus.affinity(Object.assign({},form,{parents:parents}))).filter(function(k){return MGP.campus.affinity(Object.assign({},form,{parents:parents}))[k]>0;})
             };
 
             MGP.game.patchPlayer(patch);

@@ -61,7 +61,7 @@
 
       dom.qsa('[data-wallet]', screen).forEach(function (btn) {
         btn.addEventListener('click', function () {
-          MGP.toast.show('金币与魔力水晶将在后续版本开放。');
+          const wallet=MGP.academy.ensure().wallet;MGP.toast.show('金币 '+wallet.gold+' · 魔力水晶 '+wallet.crystals+'；出勤和学期结算可获得奖励。');
         });
       });
 
@@ -75,6 +75,15 @@
     },
 
     render: function () {
+      const wallet=MGP.academy.ensure().wallet;dom.qsa('[data-wallet]',screen).forEach(function(btn,i){const value=btn.querySelector('b,span:last-child');if(value)value.textContent=String(i===0?wallet.gold:wallet.crystals);btn.setAttribute('aria-label',i===0?'金币':'魔力水晶');});
+      const clock = MGP.campus.date();
+      const narrow = window.matchMedia('(max-width: 420px)').matches;
+      const dayEl = screen.querySelector('.topbar__day');
+      const timeEl = screen.querySelector('.topbar__time');
+      if(dayEl) dayEl.textContent = clock.isHoliday ? (narrow ? clock.holidayName : clock.holidayName+' · '+MGP.registrar.stamp(clock.day)) : narrow
+        ? '第' + clock.week + '周 · 第' + clock.weekday + '日'
+        : '第' + clock.semester + '学期 · 第' + clock.week + '周 · 第' + clock.weekday + '日';
+      if(timeEl) timeEl.textContent = clock.slot;
       const player = MGP.game.state.player;
       const nameEl = document.getElementById('topbar-name');
       const avatarEl = document.getElementById('topbar-avatar');

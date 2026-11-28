@@ -63,11 +63,15 @@
       modal.classList.add('is-open');
     });
 
+    let isClosed = false;
     function close() {
-      if (!current) return;
-      const active = current;
-      current = null;
+      if (isClosed) return;
+      isClosed = true;
+      const active = api;
+      if (current === api) current = null;
       backdrop.classList.remove('is-open');
+      modal.style.position = 'absolute';
+      modal.style.pointerEvents = 'none';
       modal.classList.remove('is-open');
       setTimeout(function () {
         if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
@@ -120,7 +124,7 @@
     },
     isOpen: function () { return !!current; },
     confirm: function (opts) {
-      return build({
+      return MGP.modal.open({
         kicker: opts.kicker || 'CONFIRM',
         title: opts.title || '确认',
         body: dom.el('div', { class: 'confirm' }, [

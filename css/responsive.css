@@ -323,6 +323,20 @@
   }
 }
 
+@media (max-width: 420px) {
+  .topbar {
+    gap: 0;
+  }
+
+  .topbar__date {
+    padding: 0 6px;
+  }
+
+  .topbar__name {
+    display: none;
+  }
+}
+
 /* 很窄的手机 */
 @media (max-width: 380px) {
   .topbar__date {

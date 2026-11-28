@@ -17,13 +17,13 @@
           icon: 'mirror',
           title: '镜厅记录',
           time: '第一日',
-          text: '镜厅已记录你的预设形象，可在「角色」面板中查看，或在角色信息表中重新选择。'
+          text: '镜厅已记录你的预设形象，可在「角色」面板中查看，入学登记后个人信息只读。'
         },
         {
           icon: 'sparkle',
           title: '版本说明',
           time: 'v0.1',
-          text: '本版本仅包含界面布局、开场流程与公共区域漫游。数值、课程与地图尚未开放。'
+          text: '课程、学期与寒暑假已开放。社团与活动可从功能面板查看，节日日期显示在月历中。'
         }
       ];
 
@@ -42,7 +42,7 @@
       MGP.modal.open({
         kicker: 'NOTAE',
         title: '通知',
-        sub: '伊瑟尔学院 · 开学第一日',
+        sub: MGP.registrar.stamp(MGP.campus.date().day),
         body: list,
         actions: [{ label: '知道了', kind: 'ghost' }]
       });

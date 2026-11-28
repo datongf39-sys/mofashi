@@ -76,7 +76,10 @@
   }
 
   function setPlace(sceneKey) {
-    const meta = MGP.data.scenes[sceneKey] || { name: sceneKey, en: '' };
+    const current = MGP.data.places ? MGP.data.places.get(MGP.game.state.locationId) : null;
+    const meta = (current && current.scene === sceneKey)
+      ? { name: current.name, en: current.en }
+      : (MGP.data.scenes[sceneKey] || { name: sceneKey, en: '' });
     const b = active.place.querySelector('b');
     const i = active.place.querySelector('i');
     b.textContent = meta.name;
@@ -139,6 +142,8 @@
     active.dialog.classList.remove('is-hidden');
     const who = node.speaker || '旁白';
     active.speaker.textContent = who;
+    active.speaker.hidden = who === '旁白';
+    active.speaker.style.display = who === '旁白' ? 'none' : '';
     active.speaker.classList.toggle('is-narrator', who === '旁白');
     const str = dom.template(node.text, active.vars);
     active.log.push({ speaker: who, text: str });
@@ -148,7 +153,11 @@
   function showChoice(node, options) {
     clearTyping();
     active.next.classList.remove('is-ready');
-    const opts = (options || node.options || []).filter(function (o) { return !o.if || o.if(active.vars); });
+    const opts = (options || node.options || []).filter(function (o) {
+      return (!o.if || o.if(active.vars)) && MGP.VNEngine.optionAvailable(o);
+    });
+    active.speaker.hidden = true;
+    active.speaker.style.display = 'none';
 
     if (node.prompt) {
       active.speaker.textContent = '旁白';
@@ -172,6 +181,7 @@
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
         dom.clear(active.choices);
+        if (active.opts.onSelect) active.opts.onSelect(option);
         active.engine.select(option);
         render();
       });

@@ -20,6 +20,8 @@
     player: blankPlayer(),
     locationId: 'plaza',
     openingDone: false,
+    selectedOptions: [],
+    campus: null,
     data: {}
   };
 
@@ -30,9 +32,15 @@
       const saved = MGP.storage.loadSave();
       if (saved && saved.player) {
         state.player = Object.assign(blankPlayer(), saved.player);
-        state.locationId = saved.locationId || 'plaza';
+        state.locationId = MGP.data.places.get(saved.locationId) ? saved.locationId : MGP.data.areas.defaultId;
         state.openingDone = !!saved.openingDone;
+        if (state.openingDone && !MGP.data.departments.get(state.player.departmentId)) state.openingDone = false;
+        state.campus = saved.campus || null;
+        if (!['m','f'].includes(state.player.gender)) state.player.gender = 'f';
+        state.selectedOptions = Array.isArray(saved.selectedOptions) ? saved.selectedOptions : [];
       }
+      if (MGP.campus) MGP.campus.ensure();
+      if(state.player.raceId && ['m','f'].includes(state.player.gender)) state.player.avatarId=state.player.raceId+'-'+state.player.gender;
       return state;
     },
 
@@ -42,15 +50,18 @@
 
     save: function () {
       MGP.storage.writeSave({
-        v: 1,
+        v: 2,
+        campus: state.campus,
         player: state.player,
         locationId: state.locationId,
         openingDone: state.openingDone,
+        selectedOptions: state.selectedOptions,
         savedAt: Date.now()
       });
     },
 
     patchPlayer: function (patch, opts) {
+      if (state.openingDone && Object.keys(patch || {}).some(function(k){ return ['name','raceId','gender','age','departmentId','parents','avatarId','affinities','appearance','origin'].includes(k); })) return state.player;
       const prevRace = state.player.raceId;
       Object.keys(patch || {}).forEach(function (key) {
         state.player[key] = patch[key];
@@ -72,6 +83,8 @@
 
     setLocation: function (id) {
       if (!id || id === state.locationId) return;
+      if (!MGP.data.places.get(id)) return;
+      if (state.campus) state.campus.selectedNpc = null;
       state.locationId = id;
       api.save();
       MGP.bus.emit('location:change', id);
@@ -80,6 +93,7 @@
 
     markOpeningDone: function () {
       state.openingDone = true;
+      if (MGP.campus) { MGP.campus.ensure(); state.campus.attributes = MGP.campus.createAttributes(); }
       api.save();
       MGP.bus.emit('progress:change', state);
     },
@@ -89,9 +103,11 @@
     },
 
     reset: function () {
+      state.campus = null;
       state.player = blankPlayer();
       state.locationId = 'plaza';
       state.openingDone = false;
+      state.selectedOptions = [];
       MGP.storage.clearSave();
       MGP.bus.emit('player:change', state.player);
       MGP.bus.emit('progress:change', state);

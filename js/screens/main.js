@@ -8,22 +8,34 @@
   let currentAreaId = '';
 
   function area() {
-    return MGP.data.areas.get(MGP.game.state.locationId) || MGP.data.areas.list[0];
+    return MGP.data.places.get(MGP.game.state.locationId) || MGP.data.areas.list[0];
+  }
+
+  function placeMeta(place) {
+    if (!place) return '伊瑟尔学院 · 公共区域';
+    if (place.scope === 'public') return '伊瑟尔学院 · 公共区域';
+    if (place.parentId) return place.facultyName + ' · ' + place.parentName + ' · ' + place.kindLabel;
+    return place.facultyName + ' · ' + place.kindLabel;
   }
 
   function renderScene() {
     const a = area();
     const nameEl = document.getElementById('scene-name');
     const enEl = document.getElementById('scene-en');
+    const metaEl = document.getElementById('scene-meta');
     if (nameEl) nameEl.textContent = a.name;
     if (enEl) enEl.textContent = a.en;
+    if (metaEl) metaEl.textContent = placeMeta(a);
 
     const mainBg = document.getElementById('main-bg');
     if (mainBg) {
       mainBg.classList.add('is-on');
+      if (a.color) mainBg.style.setProperty('--place-color', a.color);
+      else mainBg.style.removeProperty('--place-color');
+      mainBg.dataset.scope = a.scope || 'public';
       if (currentAreaId !== a.id) {
         currentAreaId = a.id;
-        MGP.scene.fade(mainBg, MGP.scene.url(a.scene), { position: 'center 40%' });
+        MGP.scene.fade(mainBg, MGP.scene.url(a.scene), { position: a.scenePosition || 'center 40%' });
       }
     }
 
@@ -58,12 +70,16 @@
     const skipped = !!(result && result.skipped);
     if (skipped) ensureFallback();
 
+    if (!MGP.game.state.player.departmentId) {
+      MGP.characterSheet.open({mode:'register',closable:false,onConfirm:function(){finishOpening({skipped:false});}});
+      return;
+    }
     MGP.game.markOpeningDone();
     MGP.game.setLocation(MGP.data.areas.defaultId);
     renderAll();
 
     MGP.toast.show(skipped
-      ? '已跳过迎新剧情。可随时打开「角色信息」补全登记。'
+      ? '入学登记已确认。欢迎来到伊瑟尔。'
       : '入学登记完成。伊瑟尔学院已经为你打开。', 3200);
   }
 
@@ -89,6 +105,7 @@
       MGP.mainPanels.init();
       MGP.mainActions.init();
 
+      MGP.bus.on('progress:change', renderAll);
       MGP.bus.on('player:change', function () {
         MGP.mainTopbar.render();
         MGP.mainPanels.render();
@@ -100,7 +117,7 @@
         MGP.mainActions.render();
       });
 
-      MGP.data.areas.list.forEach(function (a) {
+      MGP.data.places.list.forEach(function (a) {
         MGP.scene.preload(MGP.scene.url(a.scene));
       });
     },

@@ -187,6 +187,30 @@
     hourglass: function (s) {
       return wrap('<path d="M6 3.4h12M6 20.6h12"/><path d="M7.2 3.4c0 5 4.8 5.6 4.8 8.6 0-3 4.8-3.6 4.8-8.6"/>' +
         '<path d="M7.2 20.6c0-5 4.8-5.6 4.8-8.6 0 3 4.8 3.6 4.8 8.6"/><path d="M9.4 16.6c.8-1.8 2-2.6 2.6-3.4" opacity=".6"/>', s);
+    },
+
+    bed: function (s) {
+      return wrap('<path d="M3.6 18.8V9.4"/><path d="M20.4 18.8v-5.2a3 3 0 0 0-3-3H9.4"/><path d="M3.6 14.6h16.8"/>' +
+        '<path d="M6.4 9.4v5.2"/><rect x="6.4" y="6.8" width="4" height="2.6" rx=".9" opacity=".7"/>', s);
+    },
+
+    bowl: function (s) {
+      return wrap('<path d="M4.2 11.4h15.6c-.4 4.4-3.4 7-7.8 7s-7.4-2.6-7.8-7z"/>' +
+        '<path d="M9.4 11.4c-.6-2.2.2-3.8 2.6-5.2 1.4-.8 1.8-1.6 1.6-2.8" opacity=".72"/>' +
+        '<path d="M14.8 11.4c.3-1.4 1.1-2.4 2.4-3.1" opacity=".55"/>' +
+        '<path d="M7.2 19.8h9.6" opacity=".6"/>', s);
+    },
+
+    flask: function (s) {
+      return wrap('<path d="M9.2 3.6h5.6"/><path d="M10 3.6v5.1L5.8 16.5a3.4 3.4 0 0 0 3 5.1h6.4a3.4 3.4 0 0 0 3-5.1L14 8.7V3.6"/>' +
+        '<path d="M7.7 14.2h8.6" opacity=".68"/><circle cx="11" cy="17.2" r="1" fill="currentColor" stroke="none" opacity=".55"/>', s);
+    },
+
+    chalkboard: function (s) {
+      return wrap('<rect x="3.4" y="4.6" width="17.2" height="12.2" rx="1.4"/>' +
+        '<path d="M6.4 8.2h7.2M6.4 11.2h4.6" opacity=".7"/>' +
+        '<path d="M12 16.8l-.8 2.2M10.4 20.2h3.2" opacity=".75"/>' +
+        '<path d="M16.2 8.4l1.8 2.8M18 8.4l-1.8 2.8" opacity=".55"/>', s);
     }
   };
 

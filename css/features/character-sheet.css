@@ -209,3 +209,9 @@
     display: none;
   }
 }
+/* 核心框架面板：沿用主题颜色与响应式布局。 */
+.attribute-row{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin:12px 0;font-size:12px;color:var(--text-muted)}
+.attribute-row progress{grid-column:1/-1;width:100%;height:6px;accent-color:var(--accent)}
+.function-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.function-grid .btn{min-height:65px}.function-grid button:disabled{opacity:.45;cursor:default}.quick__item.is-selected{background:var(--accent-soft);border-radius:10px}.sheet select+select{margin-top:8px}
+@media(max-width:560px){.function-grid{grid-template-columns:1fr}.topbar__day{font-size:10px}}
+.academic-card{border:1px solid var(--border-soft,rgba(180,150,90,.3));border-radius:12px;padding:16px;margin:12px 0}.academic-card p{font-size:12px;line-height:1.8;color:var(--text-muted)}.academic-card .btn{margin:5px 8px 0 0}.academic-log{border-bottom:1px solid rgba(180,150,90,.18);padding:10px 0;font-size:12px;line-height:1.9}.academic-today{width:100%;text-align:left;padding:10px!important;white-space:normal!important;line-height:1.7!important;margin-bottom:6px}

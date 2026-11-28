@@ -351,6 +351,66 @@
   padding-bottom: calc(4px + var(--safe-b));
 }
 
+/* 手机端 5 个行动：改单行横滑，避免三行挤压叙事区 */
+@media (min-width: 601px) {
+  .action-bar.is-crowded {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .action-bar.is-crowded .action {
+    padding: 0 9px;
+    gap: 7px;
+  }
+
+  .action-bar.is-crowded .action__icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .action-bar.is-crowded .action__label b {
+    font-size: 13px;
+    letter-spacing: .04em;
+  }
+
+  .action-bar.is-crowded .action__label i {
+    font-size: 7.5px;
+    letter-spacing: .04em;
+  }
+}
+
+@media (max-width: 600px) {
+  .action-bar.is-crowded {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    padding-bottom: calc(6px + var(--safe-b));
+  }
+
+  .action-bar.is-crowded::-webkit-scrollbar {
+    display: none;
+  }
+
+  .action-bar.is-crowded .action {
+    flex: 0 0 46%;
+    scroll-snap-align: start;
+  }
+
+  .action-bar.is-crowded .action__label i {
+    display: block;
+    margin-top: 1px;
+    font-size: 8px;
+    letter-spacing: .06em;
+    text-transform: none;
+    color: var(--text-faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
 .action {
   display: flex;
   align-items: center;
